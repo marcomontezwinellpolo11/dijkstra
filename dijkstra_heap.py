@@ -55,6 +55,7 @@ def dijkstra_heap(graph, start):
     """
     # INIT Phase
     INFINITY = float('inf')
+    current_dist = dict.fromkeys(graph.get_nodes(), INFINITY)
     unvisited_set = [(INFINITY, node) for node in graph.get_nodes()]
     heapq.heapify(unvisited_set)
     op_count = 0
@@ -67,18 +68,22 @@ def dijkstra_heap(graph, start):
         closest_node = None
         # SELECT Phase
         distance_value, closest_node = heapq.heappop(unvisited_set)
+        if closest_node in dist:
+            continue
         dist[closest_node] = distance_value
+        current_dist[closest_node] = distance_value
 
         # RELAX Phase (Not relaxing)
         neighbors = graph.get_neighbors(closest_node)
         for neighbor in neighbors:
-            if neighbor[0] not in unvisited_set:
+            if neighbor[0] in dist:
                 continue
-            if distance_value + neighbor[1] < unvisited_set[neighbor[0]]:
+            if distance_value + neighbor[1] < current_dist[neighbor[0]]:
                 # UPDATE Phase
                 # unvisited_set[neighbor[0]] = distance_value + neighbor[1]
                 heapq.heappush(unvisited_set, (distance_value + neighbor[1], neighbor[0]))
                 prev[neighbor[0]] = closest_node
+                current_dist[neighbor[0]] = distance_value + neighbor[1]
             op_count += 1
 
     return (dist, prev, op_count)
