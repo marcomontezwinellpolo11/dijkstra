@@ -102,4 +102,14 @@ def shortest_path(graph, start, end):
     Returns:
         list of nodes [start, ..., end], or None if unreachable
     """
-    pass
+    node_list = []
+    dijkstra_result = dijkstra_heap(graph, start)
+    if dijkstra_result[0][end] == float('inf'):
+        return None
+    current_node = end
+    node_list.append(end)
+    while current_node != start:
+        node_list.append(dijkstra_result[1][current_node])
+        current_node = dijkstra_result[1][current_node]
+    node_list.reverse()
+    return node_list
